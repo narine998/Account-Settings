@@ -1,4 +1,3 @@
-// src/data/accounts.data.ts
 import type { IAccount } from '../types/settings.types';
 
 export const MOCK_ACCOUNTS: IAccount[] = [

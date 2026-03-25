@@ -1,5 +1,3 @@
-// src/config/settings.config.ts
-
 import type {SettingDefinitionType} from "../types/settings.types.ts";
 
 /**
