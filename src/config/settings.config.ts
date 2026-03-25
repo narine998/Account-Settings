@@ -1,4 +1,4 @@
-import type {SettingDefinitionType} from "../types/settings.types.ts";
+import {ESettingKey, type SettingDefinitionType} from "../types/settings.types.ts";
 
 /**
  * SETTINGS REGISTRY
@@ -12,14 +12,14 @@ import type {SettingDefinitionType} from "../types/settings.types.ts";
 export const SETTINGS_DEFINITIONS: SettingDefinitionType[] = [
     {
         type: 'boolean',
-        key: 'enableNotifications',
+        key: ESettingKey.ENABLE_NOTIFICATIONS,
         label: 'Enable Notifications',
         description: 'Receive in-app and email notifications for account activity.',
         defaultValue: true,
     },
     {
         type: 'text',
-        key: 'supportEmail',
+        key: ESettingKey.SUPPORT_EMAIL,
         label: 'Support Email',
         description: 'Primary email address for receiving support tickets.',
         defaultValue: '',
@@ -31,7 +31,7 @@ export const SETTINGS_DEFINITIONS: SettingDefinitionType[] = [
     },
     {
         type: 'number',
-        key: 'dailyEmailLimit',
+        key: ESettingKey.DAILY_EMAIL_LIMIT,
         label: 'Daily Email Limit',
         description: 'Maximum number of emails this account can send per day.',
         defaultValue: 100,
@@ -41,7 +41,7 @@ export const SETTINGS_DEFINITIONS: SettingDefinitionType[] = [
     },
     {
         type: 'select',
-        key: 'timezone',
+        key: ESettingKey.TIMEZONE,
         label: 'Timezone',
         description: 'Timezone used for scheduling and reporting.',
         defaultValue: 'UTC',
@@ -60,7 +60,7 @@ export const SETTINGS_DEFINITIONS: SettingDefinitionType[] = [
     },
     {
         type: 'multiselect',
-        key: 'allowedChannels',
+        key: ESettingKey.ALLOWED_CHANNELS,
         label: 'Allowed Channels',
         description: 'Communication channels this account is permitted to use.',
         defaultValue: ['email'],
@@ -75,7 +75,7 @@ export const SETTINGS_DEFINITIONS: SettingDefinitionType[] = [
     },
     {
         type: 'select',
-        key: 'language',
+        key: ESettingKey.LANGUAGE,
         label: 'Interface Language',
         description: 'Language used in the dashboard and emails.',
         defaultValue: 'en',

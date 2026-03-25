@@ -1,8 +1,22 @@
 export type SettingValueType = boolean | string | number | string[];
 
+interface ISelectOption {
+    value: string;
+    label: string
+}
+
+export enum ESettingKey {
+    ENABLE_NOTIFICATIONS = 'enable_notifications',
+    SUPPORT_EMAIL = 'support_email',
+    DAILY_EMAIL_LIMIT = 'daily_email_limit',
+    TIMEZONE = 'timezone',
+    ALLOWED_CHANNELS = 'allowed_channels',
+    LANGUAGE = 'language',
+}
+
 export interface IBooleanSettingDefinition {
     type: 'boolean';
-    key: string;
+    key: ESettingKey;
     label: string;
     description?: string;
     defaultValue: boolean;
@@ -10,7 +24,7 @@ export interface IBooleanSettingDefinition {
 
 export interface ITextSettingDefinition {
     type: 'text';
-    key: string;
+    key: ESettingKey;
     label: string;
     description?: string;
     defaultValue: string;
@@ -25,7 +39,7 @@ export interface ITextSettingDefinition {
 
 export interface INumberSettingDefinition {
     type: 'number';
-    key: string;
+    key: ESettingKey;
     label: string;
     description?: string;
     defaultValue: number;
@@ -34,14 +48,9 @@ export interface INumberSettingDefinition {
     step?: number;
 }
 
-interface ISelectOption {
-    value: string;
-    label: string
-}
-
 export interface ISelectSettingDefinition {
     type: 'select';
-    key: string;
+    key: ESettingKey;
     label: string;
     description?: string;
     defaultValue: string;
@@ -50,7 +59,7 @@ export interface ISelectSettingDefinition {
 
 export interface IMultiSelectSettingDefinition {
     type: 'multiselect';
-    key: string;
+    key: ESettingKey;
     label: string;
     description?: string;
     defaultValue: string[];
@@ -71,8 +80,10 @@ export interface IAccount {
     avatarColor?: string;
 }
 
+// Map of settingKey → value, per account
 export type AccountSettingsMap = Record<string, SettingValueType>;
 
+// The top-level storage shape: accountId → settings
 export type AllAccountSettingsType = Record<string, AccountSettingsMap>;
 
 export type SettingsFormValuesType = Record<string, SettingValueType>;
