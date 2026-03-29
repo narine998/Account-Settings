@@ -1,25 +1,21 @@
-import type {AccountSettingsMap, AllAccountSettingsType, SettingValueType} from "../../types/settings.types.ts";
-import {SETTINGS_DEFINITIONS} from "../../config/settings.config.ts";
+import type {AccountSettingsMap, AllAccountSettingsType} from "../../types/settings.types.ts";
 import {EStorageKeys} from "./types.ts";
 import {getLocalStorageItem, setLocalStorageItem} from "./localStorage.ts";
+import {buildDefaultSettings} from "../../utils/settings.ts";
 
 /**
  * Builds the default settings map from the definitions config.
  * This means any new definition automatically gets a default
  * value without extra code.
  */
-export function buildDefaultSettings(): AccountSettingsMap {
-    return SETTINGS_DEFINITIONS.reduce<AccountSettingsMap>((acc, setting) => {
-        acc[setting.key] = setting.defaultValue;
-        return acc;
-    }, {});
-}
+
 
 function readSettingsStorage(): AllAccountSettingsType {
     try {
         const raw = getLocalStorageItem<AllAccountSettingsType>(EStorageKeys.ACCOUNT_SETTINGS);
         return raw || {};
-    } catch {
+    } catch(e) {
+        console.error('Failed to read settings', e);
         return {};
     }
 }
@@ -36,10 +32,9 @@ export const settingsStorage = {
      */
     getAccountSettings(accountId: string): AccountSettingsMap {
         const allAccountsSettings = readSettingsStorage();
-        const defaults = buildDefaultSettings();
         const stored = allAccountsSettings[accountId] ?? {};
 
-        return { ...defaults, ...stored };
+        return { ...buildDefaultSettings(), ...stored };
     },
 
     /**
@@ -47,24 +42,26 @@ export const settingsStorage = {
      */
     saveAccountSettings(accountId: string, settings: AccountSettingsMap): void {
         const allAccountsSettings = readSettingsStorage();
-        allAccountsSettings[accountId] = settings;
-        writeSettingsStorage(allAccountsSettings);
-    },
 
-    /**
-     * Update a single value for an account.
-     */
-    updateSingleSetting(accountId: string, key: string, value: SettingValueType): void {
-        const current = this.getAccountSettings(accountId);
-        this.saveAccountSettings(accountId, { ...current, [key]: value });
-    },
+        const updated = {
+            ...allAccountsSettings,
+            [accountId]:{
+                ...allAccountsSettings[accountId],
+                ...settings,
+            },
+        };
 
+        writeSettingsStorage(updated);
+    },
     /**
      * Reset an account's settings to defaults.
      */
+
     resetAccountSettings(accountId: string): void {
         const allAccountsSettings = readSettingsStorage();
-        delete allAccountsSettings[accountId];
-        writeSettingsStorage(allAccountsSettings);
+
+        const { [accountId]: _, ...rest } = allAccountsSettings;
+
+        writeSettingsStorage(rest);
     },
 };

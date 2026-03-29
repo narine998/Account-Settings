@@ -26,7 +26,10 @@ export const SETTINGS_DEFINITIONS: SettingDefinitionType[] = [
         placeholder: 'support@example.com',
         validation: {
             required: true,
-            pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+            pattern: {
+                value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                message: 'Please enter a valid email address.',
+            },
         },
     },
     {
@@ -35,9 +38,11 @@ export const SETTINGS_DEFINITIONS: SettingDefinitionType[] = [
         label: 'Daily Email Limit',
         description: 'Maximum number of emails this account can send per day.',
         defaultValue: 100,
-        min: 0,
-        max: 10000,
-        step: 10,
+        validation: {
+            required: true,
+            min: 1,
+            max: 10000,
+        },
     },
     {
         type: 'select',

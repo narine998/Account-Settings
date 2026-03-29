@@ -31,7 +31,7 @@
       "@shared/*": ["shared/*"]
     },
 
-    "verbatimModuleSyntax": true,
+    "verbatimModuleSyntax": false,
     "moduleDetection": "force",
     "allowImportingTsExtensions": true
   },

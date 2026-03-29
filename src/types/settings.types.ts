@@ -14,56 +14,63 @@ export enum ESettingKey {
     LANGUAGE = 'language',
 }
 
-export interface IBooleanSettingDefinition {
-    type: 'boolean';
+
+interface ISettingBase {
     key: ESettingKey;
     label: string;
     description?: string;
+    type: SettingValueType;
+}
+
+export interface IBooleanSettingDefinition extends ISettingBase {
+    type: 'boolean';
     defaultValue: boolean;
 }
 
-export interface ITextSettingDefinition {
+
+interface IFieldValidationPattern {
+    value: RegExp;
+    message: string;
+}
+
+interface IBaseFieldValidation {
+    required?: boolean;
+}
+
+export interface ITextFieldValidation extends IBaseFieldValidation {
+    pattern?: IFieldValidationPattern
+    maxLength?: number;
+    minLength?: number;
+}
+
+export interface ITextSettingDefinition extends ISettingBase{
     type: 'text';
-    key: ESettingKey;
-    label: string;
-    description?: string;
     defaultValue: string;
     placeholder?: string;
-    validation?: {
-        required?: boolean;
-        pattern?: RegExp;
-        maxLength?: number;
-    };
+    validation?: ITextFieldValidation
 }
 
-
-export interface INumberSettingDefinition {
-    type: 'number';
-    key: ESettingKey;
-    label: string;
-    description?: string;
-    defaultValue: number;
+export interface INumberFieldValidation extends IBaseFieldValidation {
     min?: number;
     max?: number;
-    step?: number;
 }
 
-export interface ISelectSettingDefinition {
+export interface INumberSettingDefinition extends ISettingBase{
+    type: 'number';
+    defaultValue: number;
+    validation?: INumberFieldValidation
+}
+
+export interface ISelectSettingDefinition extends ISettingBase{
     type: 'select';
-    key: ESettingKey;
-    label: string;
-    description?: string;
     defaultValue: string;
     options: ISelectOption[];
 }
 
-export interface IMultiSelectSettingDefinition {
+export interface IMultiSelectSettingDefinition extends ISettingBase{
     type: 'multiselect';
-    key: ESettingKey;
-    label: string;
-    description?: string;
     defaultValue: string[];
-    options:  ISelectOption[];
+    options: ISelectOption[];
 }
 
 export type SettingDefinitionType =
