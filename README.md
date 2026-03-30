@@ -40,8 +40,8 @@ A React-based account settings form with support for multiple field types, valid
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/settings-form.git
-cd settings-form
+git clone https://github.com/narine998/Account-Settings.git
+cd account-settings
 ```
 
 2. Install dependencies:
