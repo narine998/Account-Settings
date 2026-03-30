@@ -1,7 +1,7 @@
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SettingsForm } from './SettingsForm';
-import {buildDefaultSettings} from "../../utils/settings";
+import { buildDefaultSettings } from '../../utils/settings';
 
 const defaultValues = buildDefaultSettings();
 
@@ -51,15 +51,22 @@ describe('SettingsForm', () => {
         await user.type(emailInput, 'new@example.com');
         await user.tab();
 
-        expect(await screen.findByRole('button', { name: /save settings/i }))
-            .toBeEnabled();
+        await waitFor(() => {
+            expect(screen.getByRole('button', { name: /save settings/i })).toBeEnabled();
+        });
     });
 
     it('shows validation error for invalid email', async () => {
+        const user = userEvent.setup();
         renderForm();
-        const emailInput = screen.getByLabelText(/support email/i);
-        await userEvent.type(emailInput, 'not-valid');
-        fireEvent.blur(emailInput);
+        const emailInput = await screen.findByLabelText(/support email/i);
+
+        await user.clear(emailInput);
+        await user.type(emailInput, 'not-valid');
+        await act(async () => {
+            fireEvent.blur(emailInput);
+        });
+
         await waitFor(() => {
             expect(screen.getByText(/Please enter a valid email address./i)).toBeInTheDocument();
         });
@@ -73,8 +80,12 @@ describe('SettingsForm', () => {
         await user.clear(emailInput);
         await user.type(emailInput, 'valid@example.com');
         await user.tab();
-        const saveButton = screen.getByRole('button', { name: /save settings/i });
-        await user.click(saveButton);
+
+        const saveButton = await screen.findByRole('button', { name: /save settings/i });
+
+        await act(async () => {
+            await user.click(saveButton);
+        });
 
         await waitFor(() => {
             expect(onSave).toHaveBeenCalledWith(
@@ -83,9 +94,14 @@ describe('SettingsForm', () => {
         });
     });
 
-    it('calls onReset when reset button is clicked', () => {
+    it('calls onReset when reset button is clicked', async () => {
         const { onReset } = renderForm();
-        fireEvent.click(screen.getByRole('button', { name: /reset to defaults/i }));
+        const resetButton = screen.getByRole('button', { name: /reset to defaults/i });
+
+        await act(async () => {
+            fireEvent.click(resetButton);
+        });
+
         expect(onReset).toHaveBeenCalledTimes(1);
     });
 
