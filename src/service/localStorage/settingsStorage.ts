@@ -1,4 +1,4 @@
-import type {AccountSettingsMap, AllAccountSettingsType} from "../../types/settings.types.ts";
+import type {AccountSettingsMap, AllAccountSettingsType} from "../../types/settings.ts";
 import {EStorageKeys} from "./types.ts";
 import {getLocalStorageItem, setLocalStorageItem} from "./localStorage.ts";
 import {buildDefaultSettings} from "../../utils/settings.ts";

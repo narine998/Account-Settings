@@ -1,4 +1,4 @@
-import {ESettingKey, type SettingDefinitionType} from "../types/settings.types.ts";
+import {ESettingKey, type SettingDefinitionType} from "../types/settings";
 
 /**
  * SETTINGS REGISTRY

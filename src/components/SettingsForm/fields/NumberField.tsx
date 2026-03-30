@@ -1,8 +1,8 @@
 import React from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 import { TextField, Box } from '@mui/material';
-import {INumberFieldProps} from "./types.ts";
-import {buildNumberValidationRules} from "./utils.ts";
+import {INumberFieldProps} from "./types";
+import {buildNumberValidationRules} from "./utils";
 
 
 

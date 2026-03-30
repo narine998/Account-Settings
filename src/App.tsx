@@ -1,7 +1,10 @@
-function App() {
-  return (
-    <div>App</div>
-  )
-}
+import {PublicLayout} from "./components/layout/PublicLayout.tsx";
 
-export default App
+const App = () => {
+  return (
+      <PublicLayout/>
+  );
+};
+
+export default App;
+

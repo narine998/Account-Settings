@@ -9,10 +9,10 @@ import {
     Box,
     SelectChangeEvent,
 } from '@mui/material';
-import {IMultiSelectFieldProps} from "./types.ts";
+import {IMultiSelectFieldProps} from "./types";
 import {Controller, useFormContext} from "react-hook-form";
 import React from "react";
-import {MENU_PROPS} from "./constants.ts";
+import {MENU_PROPS} from "./constants";
 
 
 export const MultiSelectField: React.FC<IMultiSelectFieldProps> = ({ definition }) => {
@@ -30,7 +30,7 @@ export const MultiSelectField: React.FC<IMultiSelectFieldProps> = ({ definition 
             render={({ field }) => {
                 const selected: string[] = Array.isArray(field.value) ? field.value : [];
 
-                const handleChange = (e: SelectChangeEvent<string[]>) => {
+                const handleChange = (e: SelectChangeEvent<typeof selected>) => {
                     const value = e.target.value;
                     field.onChange(typeof value === 'string' ? value.split(',') : value);
                 };
@@ -43,7 +43,7 @@ export const MultiSelectField: React.FC<IMultiSelectFieldProps> = ({ definition 
                 return (
                     <FormControl fullWidth size="small" error={Boolean(error)}>
                         <InputLabel id={labelId}>{label}</InputLabel>
-                        <Select
+                        <Select<string[]>
                             labelId={labelId}
                             id={key}
                             multiple

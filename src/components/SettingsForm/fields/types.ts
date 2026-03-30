@@ -1,7 +1,7 @@
 import {
     IBooleanSettingDefinition, INumberSettingDefinition,
     ITextSettingDefinition, ISelectSettingDefinition, IMultiSelectSettingDefinition, SettingDefinitionType,
-} from "../../../types/settings.types.ts";
+} from "../../../types/settings.ts";
 
 export interface ITextFieldInputProps {
     definition: ITextSettingDefinition;

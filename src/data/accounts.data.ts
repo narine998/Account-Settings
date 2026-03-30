@@ -1,4 +1,4 @@
-import type { IAccount } from '../types/settings.types';
+import type { IAccount } from '../types/settings.ts';
 
 export const MOCK_ACCOUNTS: IAccount[] = [
     { id: 'acc_001', name: 'Acme Corporation',    avatarColor: '#E91E63' },

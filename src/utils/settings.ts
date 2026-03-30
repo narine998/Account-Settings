@@ -1,5 +1,5 @@
-import type {AccountSettingsMap} from "../types/settings.types.ts";
-import {SETTINGS_DEFINITIONS} from "../config/settings.config.ts";
+import type {AccountSettingsMap} from "../types/settings";
+import {SETTINGS_DEFINITIONS} from "../config/settings.config";
 
 export function buildDefaultSettings(): AccountSettingsMap {
     return SETTINGS_DEFINITIONS.reduce<AccountSettingsMap>((acc, setting) => {

@@ -1,8 +1,8 @@
 import React from 'react';
 import {Controller, useFormContext} from 'react-hook-form';
 import { TextField as MuiTextField, Box } from '@mui/material';
-import {ITextFieldInputProps} from "./types.ts";
-import {buildTextValidationRules} from "./utils.ts";
+import {ITextFieldInputProps} from "./types";
+import {buildTextValidationRules} from "./utils";
 
 
 export const TextFieldInput: React.FC<ITextFieldInputProps> = ({ definition }) => {

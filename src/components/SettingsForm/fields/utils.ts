@@ -1,4 +1,4 @@
-import {INumberSettingDefinition, ITextSettingDefinition} from "../../../types/settings.types.ts";
+import {INumberSettingDefinition, ITextSettingDefinition} from "../../../types/settings";
 import {RegisterOptions} from "react-hook-form";
 
 export const buildTextValidationRules = (definition: ITextSettingDefinition) => {

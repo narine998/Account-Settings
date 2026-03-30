@@ -4,7 +4,7 @@ import { TextFieldInput } from './TextField';
 import { NumberField } from './NumberField';
 import { SelectField } from './SelectField';
 import { MultiSelectField } from './MultiSelectField';
-import {IDynamicFieldRendererProps} from "./types.ts";
+import {IDynamicFieldRendererProps} from "./types";
 
 
 export const DynamicFieldRenderer: React.FC<IDynamicFieldRendererProps> = ({ definition }) => {

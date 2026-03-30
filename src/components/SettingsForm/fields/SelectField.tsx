@@ -7,7 +7,7 @@ import {
     MenuItem,
     FormHelperText,
 } from '@mui/material';
-import {ISelectFieldProps} from "./types.ts";
+import {ISelectFieldProps} from "./types";
 
 
 export const SelectField: React.FC<ISelectFieldProps> = ({ definition }) => {
