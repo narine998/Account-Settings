@@ -45,13 +45,17 @@ cd account-settings
 ```
 
 2. Install dependencies:
+```bash
     npm install
-    # or
+    or
     yarn install
+```
 
 3. Start the development server:
+```bash
    npm run dev
-    # or
+    or
     yarn dev
+```
 
 4. Open http://localhost:5173 in your browser.
