@@ -1,4 +1,4 @@
-import {AccountSettingsMap} from "../../types/settings.ts";
+import {AccountSettingsMap} from "../../types/settings";
 
 export interface ISettingsFormProps {
     accountId: string;

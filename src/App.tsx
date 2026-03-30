@@ -1,4 +1,4 @@
-import {PublicLayout} from "./components/layout/PublicLayout.tsx";
+import {PublicLayout} from "./components/layout/PublicLayout";
 
 const App = () => {
   return (

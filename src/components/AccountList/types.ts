@@ -1,4 +1,4 @@
-import {IAccount} from "../../types/settings.ts";
+import {IAccount} from "../../types/settings";
 
 export interface IAccountListProps {
     accounts: IAccount[];

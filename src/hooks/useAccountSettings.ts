@@ -1,7 +1,7 @@
 import {useState, useCallback, useEffect, useMemo} from 'react';
-import { AccountSettingsMap } from '../types/settings.ts';
-import {settingsStorage} from "../service/localStorage/settingsStorage.ts";
-import {buildDefaultSettings} from "../utils/settings.ts";
+import { AccountSettingsMap } from '../types/settings';
+import {settingsStorage} from "../service/localStorage/settingsStorage";
+import {buildDefaultSettings} from "../utils/settings";
 
 interface IAccountSettings {
     settings: AccountSettingsMap;

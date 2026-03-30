@@ -1,10 +1,10 @@
 import {Box, Chip, Container, CssBaseline, Paper, Typography} from "@mui/material";
 import SettingsIcon from "@mui/icons-material/Settings";
-import {AccountList} from "../AccountList/AccountList.tsx";
-import {MOCK_ACCOUNTS} from "../../data/accounts.data.ts";
-import {SettingsForm} from "../SettingsForm/SettingsForm.tsx";
+import {AccountList} from "../AccountList/AccountList";
+import {MOCK_ACCOUNTS} from "../../data/accounts.data";
+import {SettingsForm} from "../SettingsForm/SettingsForm";
 import {useState} from "react";
-import {useAccountSettings} from "../../hooks/useAccountSettings.ts";
+import {useAccountSettings} from "../../hooks/useAccountSettings";
 
 export const PublicLayout = () => {
     const [selectedAccountId, setSelectedAccountId] = useState<string | null>(null);
